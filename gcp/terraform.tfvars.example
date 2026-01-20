@@ -1,0 +1,31 @@
+# GCP Configuration Example
+# Rename this file to terraform.tfvars and customize the values
+
+project_id    = "your-gcp-project-id"
+gcp_region    = "us-central1"
+gcp_zone      = "us-central1-a"
+environment   = "dev"
+project_name  = "well-architected-app"
+cost_center   = "engineering"
+owner         = "platform-team"
+
+# Network Configuration
+web_subnet_cidr = "10.0.1.0/24"
+app_subnet_cidr = "10.0.2.0/24"
+
+# Compute Configuration
+machine_type   = "e2-micro"
+source_image   = "ubuntu-os-cloud/ubuntu-2004-lts"
+min_replicas   = 2
+max_replicas   = 6
+
+# Database Configuration
+db_tier        = "db-f1-micro"
+database_name  = "appdb"
+db_user        = "dbuser"
+db_password    = "ChangeMe123!" # Use Secret Manager in production
+
+# Operational Settings
+deletion_protection  = false
+notification_email   = "admin@example.com"
+blocked_ip_ranges    = [] # Add IP ranges to block if needed

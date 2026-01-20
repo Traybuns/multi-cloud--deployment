@@ -1,0 +1,254 @@
+{
+  "nodes": [
+    {
+      "id": "vnet",
+      "label": "Virtual Network",
+      "subtitle": "well-architected-app-vnet",
+      "icon": "/icons/azure/networking/virtual-network.png",
+      "type": "container"
+    },
+    {
+      "id": "web-subnet",
+      "label": "Web Subnet",
+      "subtitle": "10.0.1.0/24",
+      "type": "container",
+      "parentNode": "vnet",
+      "order": 1
+    },
+    {
+      "id": "app-subnet",
+      "label": "App Subnet",
+      "subtitle": "10.0.2.0/24",
+      "type": "container",
+      "parentNode": "vnet",
+      "order": 2
+    },
+    {
+      "id": "db-subnet",
+      "label": "Database Subnet",
+      "subtitle": "10.0.3.0/24",
+      "type": "container",
+      "parentNode": "vnet",
+      "order": 3
+    },
+    {
+      "id": "lb",
+      "label": "Load Balancer",
+      "subtitle": "well-architected-app-lb",
+      "icon": "/icons/azure/networking/load-balancer.png",
+      "position": {
+        "relativeTo": "vnet",
+        "side": "left",
+        "alignWith": "vnet"
+      }
+    },
+    {
+      "id": "vmss",
+      "label": "VM Scale Set",
+      "subtitle": "well-architected-app-vmss",
+      "icon": "/icons/azure/compute/virtual-machine-scale-set.png",
+      "parentNode": "web-subnet"
+    },
+    {
+      "id": "vm1",
+      "label": "Virtual Machine",
+      "subtitle": "web-vm-1",
+      "icon": "/icons/azure/compute/virtual-machine.png",
+      "parentNode": "web-subnet"
+    },
+    {
+      "id": "vm2",
+      "label": "Virtual Machine",
+      "subtitle": "web-vm-2",
+      "icon": "/icons/azure/compute/virtual-machine.png",
+      "parentNode": "web-subnet"
+    },
+    {
+      "id": "mysql",
+      "label": "MySQL Flexible Server",
+      "subtitle": "well-architected-app-mysql",
+      "icon": "/icons/azure/data/azure-database-for-mysql.png",
+      "parentNode": "db-subnet"
+    },
+    {
+      "id": "storage",
+      "label": "Storage Account",
+      "subtitle": "static-content",
+      "icon": "/icons/azure/storage/storage-account.png",
+      "position": {
+        "relativeTo": "vnet",
+        "side": "right",
+        "alignWith": "vnet"
+      }
+    },
+    {
+      "id": "cdn",
+      "label": "CDN Profile",
+      "subtitle": "content-delivery",
+      "icon": "/icons/azure/networking/cdn-profile.png",
+      "position": {
+        "relativeTo": "storage",
+        "side": "above"
+      }
+    },
+    {
+      "id": "keyvault",
+      "label": "Key Vault",
+      "subtitle": "secrets-management",
+      "icon": "/icons/azure/security/key-vault.png",
+      "position": {
+        "relativeTo": "vnet",
+        "side": "below"
+      }
+    },
+    {
+      "id": "appinsights",
+      "label": "Application Insights",
+      "subtitle": "monitoring",
+      "icon": "/icons/azure/management/application-insights.png",
+      "position": {
+        "relativeTo": "keyvault",
+        "side": "right"
+      }
+    },
+    {
+      "id": "web-nsg",
+      "label": "Network Security Group",
+      "subtitle": "web-tier-security",
+      "icon": "/icons/azure/networking/network-security-group.png",
+      "position": {
+        "relativeTo": "web-subnet",
+        "side": "above"
+      },
+      "decorators": [
+        {
+          "icon": "/icons/azure/networking/network-security-group.png",
+          "position": "bottom-right",
+          "tooltip": "NSG: web-subnet"
+        }
+      ]
+    },
+    {
+      "id": "app-nsg",
+      "label": "Network Security Group",
+      "subtitle": "app-tier-security",
+      "icon": "/icons/azure/networking/network-security-group.png",
+      "position": {
+        "relativeTo": "app-subnet",
+        "side": "above"
+      },
+      "decorators": [
+        {
+          "icon": "/icons/azure/networking/network-security-group.png",
+          "position": "bottom-right",
+          "tooltip": "NSG: app-subnet"
+        }
+      ]
+    },
+    {
+      "id": "db-nsg",
+      "label": "Network Security Group",
+      "subtitle": "db-tier-security",
+      "icon": "/icons/azure/networking/network-security-group.png",
+      "position": {
+        "relativeTo": "db-subnet",
+        "side": "above"
+      },
+      "decorators": [
+        {
+          "icon": "/icons/azure/networking/network-security-group.png",
+          "position": "bottom-right",
+          "tooltip": "NSG: database-subnet"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "lb-vmss",
+      "source": "lb",
+      "target": "vmss",
+      "label": "distributes traffic"
+    },
+    {
+      "id": "vmss-vm1",
+      "source": "vmss",
+      "target": "vm1",
+      "label": "manages"
+    },
+    {
+      "id": "vmss-vm2",
+      "source": "vmss",
+      "target": "vm2",
+      "label": "manages"
+    },
+    {
+      "id": "vm1-mysql",
+      "source": "vm1",
+      "target": "mysql",
+      "label": "queries database"
+    },
+    {
+      "id": "vm2-mysql",
+      "source": "vm2",
+      "target": "mysql",
+      "label": "queries database"
+    },
+    {
+      "id": "storage-cdn",
+      "source": "storage",
+      "target": "cdn",
+      "label": "serves static content"
+    },
+    {
+      "id": "vm1-keyvault",
+      "source": "vm1",
+      "target": "keyvault",
+      "label": "retrieves secrets",
+      "visible": false
+    },
+    {
+      "id": "vm2-keyvault",
+      "source": "vm2",
+      "target": "keyvault",
+      "label": "retrieves secrets",
+      "visible": false
+    },
+    {
+      "id": "vm1-appinsights",
+      "source": "vm1",
+      "target": "appinsights",
+      "label": "telemetry",
+      "visible": false
+    },
+    {
+      "id": "vm2-appinsights",
+      "source": "vm2",
+      "target": "appinsights",
+      "label": "telemetry",
+      "visible": false
+    },
+    {
+      "id": "web-nsg-web-subnet",
+      "source": "web-nsg",
+      "target": "web-subnet",
+      "label": "secures",
+      "visible": false
+    },
+    {
+      "id": "app-nsg-app-subnet",
+      "source": "app-nsg",
+      "target": "app-subnet",
+      "label": "secures",
+      "visible": false
+    },
+    {
+      "id": "db-nsg-db-subnet",
+      "source": "db-nsg",
+      "target": "db-subnet",
+      "label": "secures",
+      "visible": false
+    }
+  ],
+  "name": "Azure Well-Architected Framework Architecture"
+}

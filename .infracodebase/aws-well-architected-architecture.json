@@ -1,0 +1,234 @@
+{
+  "nodes": [
+    {
+      "id": "vpc",
+      "label": "Virtual Private Cloud",
+      "subtitle": "well-architected-app-vpc",
+      "icon": "/icons/aws/network/vpc.png",
+      "type": "container"
+    },
+    {
+      "id": "igw",
+      "label": "Internet Gateway",
+      "subtitle": "well-architected-app-igw",
+      "icon": "/icons/aws/network/internet-gateway.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "above"
+      }
+    },
+    {
+      "id": "public-subnet-1",
+      "label": "Public Subnet",
+      "subtitle": "AZ-1",
+      "type": "container",
+      "parentNode": "vpc",
+      "order": 1
+    },
+    {
+      "id": "public-subnet-2",
+      "label": "Public Subnet",
+      "subtitle": "AZ-2",
+      "type": "container",
+      "parentNode": "vpc",
+      "order": 2
+    },
+    {
+      "id": "public-subnet-3",
+      "label": "Public Subnet",
+      "subtitle": "AZ-3",
+      "type": "container",
+      "parentNode": "vpc",
+      "order": 3
+    },
+    {
+      "id": "nat-1",
+      "label": "NAT Gateway",
+      "subtitle": "AZ-1",
+      "icon": "/icons/aws/network/nat-gateway.png",
+      "parentNode": "public-subnet-1"
+    },
+    {
+      "id": "nat-2",
+      "label": "NAT Gateway",
+      "subtitle": "AZ-2",
+      "icon": "/icons/aws/network/nat-gateway.png",
+      "parentNode": "public-subnet-2"
+    },
+    {
+      "id": "nat-3",
+      "label": "NAT Gateway",
+      "subtitle": "AZ-3",
+      "icon": "/icons/aws/network/nat-gateway.png",
+      "parentNode": "public-subnet-3"
+    },
+    {
+      "id": "private-subnet-1",
+      "label": "Private Subnet",
+      "subtitle": "AZ-1",
+      "type": "container",
+      "parentNode": "vpc",
+      "order": 4
+    },
+    {
+      "id": "private-subnet-2",
+      "label": "Private Subnet",
+      "subtitle": "AZ-2",
+      "type": "container",
+      "parentNode": "vpc",
+      "order": 5
+    },
+    {
+      "id": "private-subnet-3",
+      "label": "Private Subnet",
+      "subtitle": "AZ-3",
+      "type": "container",
+      "parentNode": "vpc",
+      "order": 6
+    },
+    {
+      "id": "alb",
+      "label": "Application Load Balancer",
+      "subtitle": "well-architected-app-alb",
+      "icon": "/icons/aws/network/elb-application-load-balancer.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "left",
+        "alignWith": "vpc"
+      }
+    },
+    {
+      "id": "asg",
+      "label": "Auto Scaling Group",
+      "subtitle": "well-architected-app-web-asg",
+      "icon": "/icons/aws/compute/ec2-auto-scaling.png",
+      "parentNode": "private-subnet-2"
+    },
+    {
+      "id": "ec2-1",
+      "label": "EC2 Instance",
+      "subtitle": "web-server-1",
+      "icon": "/icons/aws/compute/ec2.png",
+      "parentNode": "private-subnet-1"
+    },
+    {
+      "id": "ec2-2",
+      "label": "EC2 Instance",
+      "subtitle": "web-server-2",
+      "icon": "/icons/aws/compute/ec2.png",
+      "parentNode": "private-subnet-3"
+    },
+    {
+      "id": "rds",
+      "label": "RDS MySQL",
+      "subtitle": "well-architected-database",
+      "icon": "/icons/aws/database/rds-mysql-instance.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "below"
+      }
+    },
+    {
+      "id": "s3",
+      "label": "S3 Bucket",
+      "subtitle": "static-assets",
+      "icon": "/icons/aws/storage/simple-storage-service-s3-bucket.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "right",
+        "alignWith": "vpc"
+      }
+    },
+    {
+      "id": "cloudfront",
+      "label": "CloudFront CDN",
+      "subtitle": "global-distribution",
+      "icon": "/icons/aws/network/cloudfront.png",
+      "position": {
+        "relativeTo": "s3",
+        "side": "above"
+      }
+    },
+    {
+      "id": "waf",
+      "label": "Web Application Firewall",
+      "subtitle": "security-rules",
+      "icon": "/icons/aws/security/waf.png",
+      "position": {
+        "relativeTo": "cloudfront",
+        "side": "above"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "igw-vpc",
+      "source": "igw",
+      "target": "vpc",
+      "label": "internet access"
+    },
+    {
+      "id": "alb-public-subnets",
+      "source": "alb",
+      "target": "public-subnet-2",
+      "label": "distributes traffic"
+    },
+    {
+      "id": "alb-asg",
+      "source": "alb",
+      "target": "asg",
+      "label": "load balances"
+    },
+    {
+      "id": "asg-ec2-1",
+      "source": "asg",
+      "target": "ec2-1",
+      "label": "manages"
+    },
+    {
+      "id": "asg-ec2-2",
+      "source": "asg",
+      "target": "ec2-2",
+      "label": "manages"
+    },
+    {
+      "id": "ec2-rds",
+      "source": "ec2-1",
+      "target": "rds",
+      "label": "queries database"
+    },
+    {
+      "id": "ec2-2-rds",
+      "source": "ec2-2",
+      "target": "rds",
+      "label": "queries database"
+    },
+    {
+      "id": "nat-1-internet",
+      "source": "nat-1",
+      "target": "igw",
+      "label": "outbound internet",
+      "visible": false
+    },
+    {
+      "id": "s3-cloudfront",
+      "source": "s3",
+      "target": "cloudfront",
+      "label": "serves static assets"
+    },
+    {
+      "id": "waf-cloudfront",
+      "source": "waf",
+      "target": "cloudfront",
+      "label": "protects"
+    },
+    {
+      "id": "cloudfront-users",
+      "source": "cloudfront",
+      "target": "alb",
+      "label": "global content delivery",
+      "style": "dashed"
+    }
+  ],
+  "name": "AWS Well-Architected Framework Architecture"
+}

@@ -1,0 +1,26 @@
+# Azure Configuration Example
+# Rename this file to terraform.tfvars and customize the values
+
+azure_region = "East US"
+environment  = "dev"
+project_name = "well-architected-app"
+cost_center  = "engineering"
+owner        = "platform-team"
+
+# Network Configuration
+vnet_cidr             = "10.0.0.0/16"
+web_subnet_cidr       = "10.0.1.0/24"
+app_subnet_cidr       = "10.0.2.0/24"
+database_subnet_cidr  = "10.0.3.0/24"
+
+# Compute Configuration
+vm_sku                = "Standard_B1s"
+vmss_instance_count   = 2
+admin_username        = "azureuser"
+admin_password        = "ChangeMe123!" # Use Azure Key Vault in production
+
+# Database Configuration
+mysql_sku            = "B_Standard_B1ms"
+db_admin_username    = "mysqladmin"
+db_admin_password    = "ChangeMe123!" # Use Azure Key Vault in production
+database_name        = "appdb"

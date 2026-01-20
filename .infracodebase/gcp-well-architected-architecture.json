@@ -1,0 +1,248 @@
+{
+  "nodes": [
+    {
+      "id": "vpc",
+      "label": "VPC Network",
+      "subtitle": "well-architected-app-vpc",
+      "icon": "/icons/gcp/network/network.png",
+      "type": "container"
+    },
+    {
+      "id": "web-subnet",
+      "label": "Web Subnet",
+      "subtitle": "10.0.1.0/24",
+      "type": "container",
+      "parentNode": "vpc",
+      "order": 1
+    },
+    {
+      "id": "app-subnet",
+      "label": "App Subnet",
+      "subtitle": "10.0.2.0/24",
+      "type": "container",
+      "parentNode": "vpc",
+      "order": 2
+    },
+    {
+      "id": "cloud-nat",
+      "label": "Cloud NAT",
+      "subtitle": "outbound-internet",
+      "icon": "/icons/gcp/network/network.png",
+      "parentNode": "vpc",
+      "order": 3
+    },
+    {
+      "id": "lb",
+      "label": "Global Load Balancer",
+      "subtitle": "well-architected-app-lb",
+      "icon": "/icons/gcp/network/load-balancing.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "left",
+        "alignWith": "vpc"
+      }
+    },
+    {
+      "id": "igm",
+      "label": "Instance Group Manager",
+      "subtitle": "well-architected-app-igm",
+      "icon": "/icons/gcp/compute/compute-engine.png",
+      "parentNode": "web-subnet"
+    },
+    {
+      "id": "vm1",
+      "label": "Compute Instance",
+      "subtitle": "web-vm-1",
+      "icon": "/icons/gcp/compute/compute-engine.png",
+      "parentNode": "web-subnet"
+    },
+    {
+      "id": "vm2",
+      "label": "Compute Instance",
+      "subtitle": "web-vm-2",
+      "icon": "/icons/gcp/compute/compute-engine.png",
+      "parentNode": "web-subnet"
+    },
+    {
+      "id": "autoscaler",
+      "label": "Regional Autoscaler",
+      "subtitle": "auto-scaling",
+      "icon": "/icons/gcp/compute/compute-engine.png",
+      "parentNode": "web-subnet"
+    },
+    {
+      "id": "cloudsql",
+      "label": "Cloud SQL MySQL",
+      "subtitle": "well-architected-database",
+      "icon": "/icons/gcp/database/sql.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "below"
+      }
+    },
+    {
+      "id": "storage",
+      "label": "Cloud Storage",
+      "subtitle": "static-assets",
+      "icon": "/icons/gcp/storage/storage.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "right",
+        "alignWith": "vpc"
+      }
+    },
+    {
+      "id": "cdn",
+      "label": "Cloud CDN",
+      "subtitle": "global-distribution",
+      "icon": "/icons/gcp/network/cdn.png",
+      "position": {
+        "relativeTo": "storage",
+        "side": "above"
+      }
+    },
+    {
+      "id": "secret-manager",
+      "label": "Secret Manager",
+      "subtitle": "secrets-management",
+      "icon": "/icons/gcp/security/secret-manager.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "below",
+        "alignWith": "cloudsql"
+      }
+    },
+    {
+      "id": "monitoring",
+      "label": "Cloud Monitoring",
+      "subtitle": "observability",
+      "icon": "/icons/gcp/operations/monitoring.png",
+      "position": {
+        "relativeTo": "secret-manager",
+        "side": "right"
+      }
+    },
+    {
+      "id": "logging",
+      "label": "Cloud Logging",
+      "subtitle": "log-aggregation",
+      "icon": "/icons/gcp/operations/monitoring.png",
+      "position": {
+        "relativeTo": "monitoring",
+        "side": "right"
+      }
+    },
+    {
+      "id": "firewall",
+      "label": "Firewall Rules",
+      "subtitle": "network-security",
+      "icon": "/icons/gcp/network/firewall-rules.png",
+      "position": {
+        "relativeTo": "vpc",
+        "side": "above"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "lb-igm",
+      "source": "lb",
+      "target": "igm",
+      "label": "distributes traffic"
+    },
+    {
+      "id": "igm-vm1",
+      "source": "igm",
+      "target": "vm1",
+      "label": "manages"
+    },
+    {
+      "id": "igm-vm2",
+      "source": "igm",
+      "target": "vm2",
+      "label": "manages"
+    },
+    {
+      "id": "autoscaler-igm",
+      "source": "autoscaler",
+      "target": "igm",
+      "label": "scales"
+    },
+    {
+      "id": "vm1-cloudsql",
+      "source": "vm1",
+      "target": "cloudsql",
+      "label": "queries database"
+    },
+    {
+      "id": "vm2-cloudsql",
+      "source": "vm2",
+      "target": "cloudsql",
+      "label": "queries database"
+    },
+    {
+      "id": "storage-cdn",
+      "source": "storage",
+      "target": "cdn",
+      "label": "serves static content"
+    },
+    {
+      "id": "vm1-secret-manager",
+      "source": "vm1",
+      "target": "secret-manager",
+      "label": "retrieves secrets",
+      "visible": false
+    },
+    {
+      "id": "vm2-secret-manager",
+      "source": "vm2",
+      "target": "secret-manager",
+      "label": "retrieves secrets",
+      "visible": false
+    },
+    {
+      "id": "vm1-monitoring",
+      "source": "vm1",
+      "target": "monitoring",
+      "label": "metrics",
+      "visible": false
+    },
+    {
+      "id": "vm2-monitoring",
+      "source": "vm2",
+      "target": "monitoring",
+      "label": "metrics",
+      "visible": false
+    },
+    {
+      "id": "vm1-logging",
+      "source": "vm1",
+      "target": "logging",
+      "label": "logs",
+      "visible": false
+    },
+    {
+      "id": "vm2-logging",
+      "source": "vm2",
+      "target": "logging",
+      "label": "logs",
+      "visible": false
+    },
+    {
+      "id": "firewall-vpc",
+      "source": "firewall",
+      "target": "vpc",
+      "label": "secures",
+      "visible": false
+    },
+    {
+      "id": "cloud-nat-internet",
+      "source": "cloud-nat",
+      "target": "lb",
+      "label": "outbound internet",
+      "style": "dashed",
+      "visible": false
+    }
+  ],
+  "name": "Google Cloud Architecture Framework"
+}
